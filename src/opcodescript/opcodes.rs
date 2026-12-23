@@ -420,14 +420,12 @@ pub struct String55Opcode {
 	pub actual_address: u32,
 	#[serde(serialize_with = "crate::opcodescript::opcodes::serialize_hex_u8")]
 	pub opcode: u8,
-	#[serde(serialize_with = "crate::opcodescript::opcodes::serialize_hex_u16")]
-	pub arg1: u16,
-	#[serde(serialize_with = "crate::opcodescript::opcodes::serialize_inline_ints_slice")]
-	pub padding_1: [u8; 3],
-	#[serde(serialize_with = "crate::opcodescript::opcodes::serialize_hex_u16")]
-	pub arg2: u16,
-	#[serde(serialize_with = "crate::opcodescript::opcodes::serialize_inline_ints_slice")]
-	pub padding_2: [u8; 2],
+	#[serde(serialize_with = "crate::opcodescript::opcodes::serialize_hex_u32")]
+	pub text_address: u32,
+	#[serde(serialize_with = "crate::opcodescript::opcodes::serialize_hex_u8")]
+	pub jump_opcode: u8,
+	#[serde(serialize_with = "crate::opcodescript::opcodes::serialize_hex_u32")]
+	pub jump_address: u32,
 	pub unicode: String,
 	pub notes: Option<String>,
 	pub translation: Option<String>,

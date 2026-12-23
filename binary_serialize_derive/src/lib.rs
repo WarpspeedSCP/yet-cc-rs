@@ -20,7 +20,7 @@ fn gen_serialize_opcode_impl(data: &DataStruct) -> Vec<proc_macro2::TokenStream>
     let field_name_str = field_name.to_string();
 
     match field_name_str.as_str() {
-      "opcode" | "n_choices" | "padding" => {
+      "opcode" | "n_choices" | "padding" | "jump_opcode" => {
         quotes.push(quote! {
           output.push(self.#field_name);
         });
@@ -33,7 +33,7 @@ fn gen_serialize_opcode_impl(data: &DataStruct) -> Vec<proc_macro2::TokenStream>
         });
       }
       "arg1" | "arg2" | "arg3" | "arg4" | "arg5" | "arg6" | "arg7" | "arg8" | "jump_address"
-      | "target_script" | "comparison_value" | "count" => {
+      | "text_address" | "target_script" | "comparison_value" | "count" => {
         quotes.push(quote! {
           output.extend(self.#field_name.to_le_bytes());
         });
