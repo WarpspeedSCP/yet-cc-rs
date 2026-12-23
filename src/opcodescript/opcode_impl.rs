@@ -333,10 +333,9 @@ impl String55Opcode {
 			address: address as u32,
 			actual_address: address as u32,
 			opcode: input[address],
-			arg1: transmute_to_u16(address + 1, input)?,
-			padding_1: transmute_to_array(address + 3, input)?,
-			arg2: transmute_to_u16(address + 6, input)?,
-			padding_2: transmute_to_array(address + 8, input)?,
+			text_address: transmute_to_u32(address + 1, input)?,
+			jump_opcode: input[address + 5],
+			jump_address: transmute_to_u32(address + 6, input)?,
 			unicode,
 			notes: None,
 			translation: None,
@@ -349,23 +348,12 @@ impl String55Opcode {
 	/// Both addresses are file offsets, so they must be recalculated
 	/// whenever the script layout changes.
 	pub fn relocate(&mut self) {
-		let old_text_address =
-			self.arg1 as u32 | (self.padding_1[0] as u32) << 16 | (self.padding_1[1] as u32) << 24;
-		if self.padding_1[2] != 0x01 || old_text_address != self.address + 10 {
+		if self.jump_opcode != 0x01 || self.text_address != self.address + 10 {
 			return;
 		}
 
-		let text_address = self.actual_address + 10;
-		let jump_address = self.actual_address + self.size() as u32;
-
-		let [a, b, c, d] = text_address.to_le_bytes();
-		self.arg1 = u16::from_le_bytes([a, b]);
-		self.padding_1[0] = c;
-		self.padding_1[1] = d;
-
-		let [a, b, c, d] = jump_address.to_le_bytes();
-		self.arg2 = u16::from_le_bytes([a, b]);
-		self.padding_2 = [c, d];
+		self.text_address = self.actual_address + 10;
+		self.jump_address = self.actual_address + self.size() as u32;
 	}
 }
 

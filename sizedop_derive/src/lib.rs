@@ -19,7 +19,7 @@ fn gen_size_opcode_impl(struct_name: &str, data: &DataStruct) -> Vec<proc_macro2
     let field_name_str = field_name.to_string();
 
     match field_name_str.as_str() {
-      "opcode" | "n_choices" | "padding" => {
+      "opcode" | "n_choices" | "padding" | "jump_opcode" => {
         quotes.push(quote! {
           size += 1; // #field_name_str
         });
@@ -35,6 +35,11 @@ fn gen_size_opcode_impl(struct_name: &str, data: &DataStruct) -> Vec<proc_macro2
       "target_script" | "comparison_value" | "count" => {
         quotes.push(quote! {
           size += 2; // #field_name_str
+        });
+      }
+      "text_address" => {
+        quotes.push(quote! {
+          size += 4; // #field_name_str
         });
       }
       "jump_address" => {
